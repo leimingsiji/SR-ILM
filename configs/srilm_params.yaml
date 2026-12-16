@@ -1,0 +1,40 @@
+# Reference copy of Table 1. These frozen settings are constants in src/tracker;
+# the inference scripts read the learned coefficients from frozen_readouts.json.
+primary_pool:
+  minimum_detector_score: 0.45
+  minimum_quality: 0.20
+  max_boxes: 80
+association:
+  active: 0.70
+  retry: 0.42
+  lost: 0.25
+low_score_continuation:
+  minimum_score_inclusive: 0.10
+  maximum_score_exclusive: 0.45
+  minimum_anchor_iou: 0.25
+admission:
+  minimum_distinct_frames: 2
+  window_frames: 3
+  direct_birth_minimum_quality: 0.65
+  tentative_minimum_box_iou: 0.45
+  recovery_minimum_anchor_iou: 0.25
+duplicates:
+  minimum_box_iou: 0.80
+retention:
+  maximum_misses: 30
+projection:
+  consecutive_misses: 1
+  minimum_confirmed_support: 2
+rolling_orb:
+  spatial_downsampling_factor: 5
+boundary_gate:
+  margin_px: 1
+  maximum_extent_fraction_of_interior_reference: 0.50
+pedestrian_gate:
+  trees: 3
+  rejection_threshold: 0.60
+geometry:
+  visdrone_area_split_px2: 1024
+  uavdt_primary_history: 3
+  uavdt_center_clip_box_fraction: 0.25
+  uavdt_guard_iou: 0.50
