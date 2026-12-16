@@ -2,7 +2,6 @@
 import csv
 from contextlib import ExitStack
 import json
-import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -48,7 +47,7 @@ def evaluate_video(args, entry, detector, params, encoder, metrics):
         shape = None
         with ExitStack() as stack:
             streams = {k: stack.enter_context(p.open("x", encoding="utf-8")) for k, p in files.items()}
-            images = frames(args, detector, paths, seq)
+            images = frames(detector, paths)
             for t, (path, image, boxes, aux) in enumerate(images, 1):
                 if shape is None:
                     shape = image.shape[:2]
@@ -75,8 +74,6 @@ def main():
     cli.add_argument("--annotations", type=Path, help="Override the native annotation directory")
     args = cli.parse_args()
     args.method = "SR-ILM + ReID" if args.with_reid else "SR-ILM"
-    if args.dataset == "UAVDT" and not Path(os.environ.get("SRILM_DENSE_PYTHON", "")).is_file():
-        cli.error("Set SRILM_DENSE_PYTHON before evaluating UAVDT. See weights/README.md.")
     scope = SCOPES[args.dataset][0]
     entries = split_entries(args.dataset, scope)
     params = json.loads(args.readouts.read_text(encoding="utf-8-sig"))
