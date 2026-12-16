@@ -10,18 +10,15 @@ Use the repository root as the working directory. Download the files directly in
 
 The COCO asset comes from [Ultralytics assets v8.3.0](https://github.com/ultralytics/assets/commit/0f20d143ac8f9e01322f85dcb5c10dc9b7ca1153), commit `0f20d143ac8f9e01322f85dcb5c10dc9b7ca1153`. Both detectors use [Ultralytics 8.4.71](https://github.com/ultralytics/ultralytics/commit/833aca9c0821aa10aa337a6c780997a201360799), commit `833aca9c0821aa10aa337a6c780997a201360799`.
 
-## UAVDT accuracy
+## Verification and inputs
 
-Use one visible GPU for the parent and child processes. The paper's full-split detections used FP32, image size 1536 and batches of four except for M0701. That sequence used batches of 16 and a separate PyTorch 1.13.1 / CUDA 11.7 detector environment. Tracking and scoring stay in the main environment. All live timing uses the main environment with batch 1.
+Place both detector files in `weights/` before running the check. The optional appearance checkpoint is only needed for ReID.
 
 ```bash
-python3.10 -m venv .venv-m0701
-export SRILM_DENSE_PYTHON="$PWD/.venv-m0701/bin/python"
-"$SRILM_DENSE_PYTHON" -m pip install torch==1.13.1 torchvision==0.14.1 nvidia-cuda-runtime-cu11==11.7.99 nvidia-cudnn-cu11==8.5.0.96 nvidia-cublas-cu11==11.10.3.66 nvidia-cuda-nvrtc-cu11==11.7.99 numpy==1.26.4 scipy==1.15.3 opencv-python==4.11.0.86 ultralytics==8.4.71 ultralytics-thop==2.1.6 Pillow==12.3.0 PyYAML==6.0.3 matplotlib==3.10.9
 python3 verify_release.py --require-weights
 ```
 
-Keep the main environment active. Export `SRILM_DENSE_PYTHON` in each new shell. For native UAVDT annotations, supply both `<sequence>_gt_whole.txt` and `<sequence>_gt_ignore.txt` in the GT folder. Avoid mixing converted annotations with the native split.
+For native UAVDT annotations, supply both `<sequence>_gt_whole.txt` and `<sequence>_gt_ignore.txt` in the GT folder. Avoid mixing converted annotations with the native split.
 
 ## Optional appearance encoder
 
