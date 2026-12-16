@@ -1,6 +1,6 @@
 # SR-ILM · Online aerial multi-object tracking
 
-**Environment** · Linux x86-64, Bash and one visible NVIDIA GPU. The paper specifies Python 3.10.21, PyTorch 2.1.2, CUDA 12.1 and OpenCV 4.11.0. Reproduction used Python 3.10.19 in the main environment and 3.10.21 for M0701 detection. Run from this directory.
+**Environment** · Linux x86-64, Bash and one visible NVIDIA GPU. Use Python 3.10, PyTorch 2.1.2 with CUDA 12.1 and OpenCV 4.11.0. Run from this directory.
 
 ```bash
 python3.10 -m venv .venv && source .venv/bin/activate
@@ -8,9 +8,9 @@ python -m pip install -r requirements.txt
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 NUMEXPR_NUM_THREADS=4 YOLO_AUTOINSTALL=false
 ```
 
-**Inputs** · Follow [weights and setup](weights/README.md) once for the checkpoints, M0701 environment and optional ReID. Place [UAVDT](https://sites.google.com/view/grli-uavdt/) under `datasets/UAVDT/{UAV-benchmark-M,UAV-benchmark-MOTD_v1.0/GT}` and [VisDrone](https://github.com/VisDrone/VisDrone-Dataset) under `datasets/VisDrone2019-MOT-test-dev/{sequences,annotations}`. Use the native annotations including ignore regions.
+**Inputs** · Follow [weights and setup](weights/README.md) once for the detector checkpoints and optional ReID. Place [UAVDT](https://sites.google.com/view/grli-uavdt/) under `datasets/UAVDT/{UAV-benchmark-M,UAV-benchmark-MOTD_v1.0/GT}` and [VisDrone](https://github.com/VisDrone/VisDrone-Dataset) under `datasets/VisDrone2019-MOT-test-dev/{sequences,annotations}`. Use the native annotations including ignore regions.
 
-**Accuracy** · The two commands evaluate SR-ILM and Core on all 20 and 17 videos. With the optional Bash array from the setup guide they also report +ReID. Use fresh output folders. Compare each `metrics.csv` with [Tables 2 and 3](results/main_benchmarks.csv). The paper reports +ReID separately in Table 4. Cross-platform differences around ±0.01–0.05 points are possible. Discrete assignments can change more.
+**Accuracy** · The two commands evaluate SR-ILM and Core on all 20 UAVDT and 17 VisDrone videos. Both datasets use the same inference pipeline with batches of four images. With the optional Bash array from the setup guide they also report +ReID. Use fresh output folders. Compare each `metrics.csv` with [Tables 2 and 3](results/main_benchmarks.csv). The paper reports +ReID separately in Table 4. Cross-platform differences around ±0.01–0.05 points are possible. Discrete assignments can change more.
 
 ```bash
 uav=(--dataset UAVDT --data-root datasets/UAVDT --weights weights/weights.pt)
