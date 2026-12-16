@@ -4,7 +4,7 @@ Use the repository root as the working directory. Download the files directly in
 
 | Dataset / use | File and source | SHA-256 |
 |---|---|---|
-| UAVDT vehicles | [weights.pt](https://github.com/leimingsiji/SR-ILM/releases/download/v1.0.0/weights.pt) · ten-class VisDrone detector trained by the authors. | `b1ad41282047aadf77b790b39b86123242c6a86bf2a57c1432dd67936952ab09` |
+| UAVDT vehicles | [weights.pt](https://github.com/leimingsiji/SR-ILM/releases/download/v1.0.1/weights.pt) · ten-class VisDrone detector trained by the authors. | `b1ad41282047aadf77b790b39b86123242c6a86bf2a57c1432dd67936952ab09` |
 | VisDrone five-class evaluation | [yolo11m.pt](https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11m.pt) · COCO, 80 classes | `d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95` |
 | Optional appearance on both datasets | [mot17_sbs_S50.pth](https://drive.google.com/file/d/1rUYqWIj0nsQ23rDSv8NVx0Rrp3Lco1KP/view?usp=drive_link) · full MOT17 SBS-S50 | `eb2e83afe774c85f20b735a7fabc423659c022387187eba449419c18dd6b4fa9` |
 
