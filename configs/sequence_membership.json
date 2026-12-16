@@ -1,223 +1,862 @@
 [
   {
+    "scope": "VisDrone development",
+    "sequence": "uav0000020_00406_v",
+    "source": "uav0000020",
+    "frames": 501,
+    "eligible_GT": 5995
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000071_03240_v",
+    "source": "uav0000071",
+    "frames": 181,
+    "eligible_GT": 3110
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000072_04488_v",
+    "source": "uav0000072",
+    "frames": 85,
+    "eligible_GT": 5465
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000072_05448_v",
+    "source": "uav0000072",
+    "frames": 217,
+    "eligible_GT": 7337
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000072_06432_v",
+    "source": "uav0000072",
+    "frames": 97,
+    "eligible_GT": 6863
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000079_00480_v",
+    "source": "uav0000079",
+    "frames": 361,
+    "eligible_GT": 8583
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000084_00000_v",
+    "source": "uav0000084",
+    "frames": 516,
+    "eligible_GT": 21191
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000099_02109_v",
+    "source": "uav0000099",
+    "frames": 1255,
+    "eligible_GT": 8838
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000126_00001_v",
+    "source": "uav0000126",
+    "frames": 412,
+    "eligible_GT": 49507
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000145_00000_v",
+    "source": "uav0000145",
+    "frames": 307,
+    "eligible_GT": 3450
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000150_02310_v",
+    "source": "uav0000150",
+    "frames": 348,
+    "eligible_GT": 15346
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000218_00001_v",
+    "source": "uav0000218",
+    "frames": 225,
+    "eligible_GT": 986
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000239_03720_v",
+    "source": "uav0000239",
+    "frames": 680,
+    "eligible_GT": 12058
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000239_12336_v",
+    "source": "uav0000239",
+    "frames": 341,
+    "eligible_GT": 9369
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000243_00001_v",
+    "source": "uav0000243",
+    "frames": 768,
+    "eligible_GT": 15670
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000244_01440_v",
+    "source": "uav0000244",
+    "frames": 721,
+    "eligible_GT": 32966
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000248_00001_v",
+    "source": "uav0000248",
+    "frames": 677,
+    "eligible_GT": 26506
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000263_03289_v",
+    "source": "uav0000263",
+    "frames": 725,
+    "eligible_GT": 4270
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000264_02760_v",
+    "source": "uav0000264",
+    "frames": 616,
+    "eligible_GT": 10894
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000266_03598_v",
+    "source": "uav0000266",
+    "frames": 548,
+    "eligible_GT": 3505
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000266_04830_v",
+    "source": "uav0000266",
+    "frames": 116,
+    "eligible_GT": 590
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000270_00001_v",
+    "source": "uav0000270",
+    "frames": 680,
+    "eligible_GT": 28938
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000279_00001_v",
+    "source": "uav0000279",
+    "frames": 547,
+    "eligible_GT": 43345
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000281_00460_v",
+    "source": "uav0000281",
+    "frames": 508,
+    "eligible_GT": 17472
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000288_00001_v",
+    "source": "uav0000288",
+    "frames": 1424,
+    "eligible_GT": 36643
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000289_00001_v",
+    "source": "uav0000289",
+    "frames": 500,
+    "eligible_GT": 13782
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000289_06922_v",
+    "source": "uav0000289",
+    "frames": 210,
+    "eligible_GT": 6796
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000295_02300_v",
+    "source": "uav0000295",
+    "frames": 346,
+    "eligible_GT": 21067
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000300_00000_v",
+    "source": "uav0000300",
+    "frames": 556,
+    "eligible_GT": 12406
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000307_00000_v",
+    "source": "uav0000307",
+    "frames": 414,
+    "eligible_GT": 6948
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000308_00000_v",
+    "source": "uav0000308",
+    "frames": 230,
+    "eligible_GT": 7795
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000308_01380_v",
+    "source": "uav0000308",
+    "frames": 185,
+    "eligible_GT": 2991
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000309_00000_v",
+    "source": "uav0000309",
+    "frames": 403,
+    "eligible_GT": 10289
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000315_00000_v",
+    "source": "uav0000315",
+    "frames": 632,
+    "eligible_GT": 16861
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000326_01035_v",
+    "source": "uav0000326",
+    "frames": 369,
+    "eligible_GT": 21358
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000329_04715_v",
+    "source": "uav0000329",
+    "frames": 196,
+    "eligible_GT": 6945
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000342_04692_v",
+    "source": "uav0000342",
+    "frames": 277,
+    "eligible_GT": 9678
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000352_05980_v",
+    "source": "uav0000352",
+    "frames": 196,
+    "eligible_GT": 9437
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000360_00001_v",
+    "source": "uav0000360",
+    "frames": 421,
+    "eligible_GT": 13662
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000361_02323_v",
+    "source": "uav0000361",
+    "frames": 219,
+    "eligible_GT": 13850
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000363_00001_v",
+    "source": "uav0000363",
+    "frames": 462,
+    "eligible_GT": 8271
+  },
+  {
+    "scope": "VisDrone development",
+    "sequence": "uav0000366_00001_v",
+    "source": "uav0000366",
+    "frames": 296,
+    "eligible_GT": 21110
+  },
+  {
+    "scope": "VisDrone source-held",
+    "sequence": "uav0000013_00000_v",
+    "source": "uav0000013",
+    "frames": 269,
+    "eligible_GT": 3985
+  },
+  {
+    "scope": "VisDrone source-held",
+    "sequence": "uav0000013_01073_v",
+    "source": "uav0000013",
+    "frames": 58,
+    "eligible_GT": 501
+  },
+  {
+    "scope": "VisDrone source-held",
+    "sequence": "uav0000013_01392_v",
+    "source": "uav0000013",
+    "frames": 118,
+    "eligible_GT": 1295
+  },
+  {
+    "scope": "VisDrone source-held",
+    "sequence": "uav0000076_00720_v",
+    "source": "uav0000076",
+    "frames": 361,
+    "eligible_GT": 5777
+  },
+  {
+    "scope": "VisDrone source-held",
+    "sequence": "uav0000124_00944_v",
+    "source": "uav0000124",
+    "frames": 398,
+    "eligible_GT": 41728
+  },
+  {
+    "scope": "VisDrone source-held",
+    "sequence": "uav0000138_00000_v",
+    "source": "uav0000138",
+    "frames": 213,
+    "eligible_GT": 22112
+  },
+  {
+    "scope": "VisDrone source-held",
+    "sequence": "uav0000140_01590_v",
+    "source": "uav0000140",
+    "frames": 256,
+    "eligible_GT": 12462
+  },
+  {
+    "scope": "VisDrone source-held",
+    "sequence": "uav0000143_02250_v",
+    "source": "uav0000143",
+    "frames": 261,
+    "eligible_GT": 12162
+  },
+  {
+    "scope": "VisDrone source-held",
+    "sequence": "uav0000222_03150_v",
+    "source": "uav0000222",
+    "frames": 421,
+    "eligible_GT": 13614
+  },
+  {
+    "scope": "VisDrone source-held",
+    "sequence": "uav0000273_00001_v",
+    "source": "uav0000273",
+    "frames": 872,
+    "eligible_GT": 24685
+  },
+  {
+    "scope": "VisDrone source-held",
+    "sequence": "uav0000278_00001_v",
+    "source": "uav0000278",
+    "frames": 962,
+    "eligible_GT": 39297
+  },
+  {
+    "scope": "VisDrone source-held",
+    "sequence": "uav0000316_01288_v",
+    "source": "uav0000316",
+    "frames": 127,
+    "eligible_GT": 2593
+  },
+  {
+    "scope": "VisDrone source-held",
+    "sequence": "uav0000323_01173_v",
+    "source": "uav0000323",
+    "frames": 426,
+    "eligible_GT": 17722
+  },
+  {
+    "scope": "VisDrone source-held",
+    "sequence": "uav0000357_00920_v",
+    "source": "uav0000357",
+    "frames": 691,
+    "eligible_GT": 31881
+  },
+  {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000009_03358_v",
+    "source": "uav0000009",
     "frames": 219,
     "eligible_GT": 12090
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000073_00600_v",
+    "source": "uav0000073",
     "frames": 328,
     "eligible_GT": 13813
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000073_04464_v",
+    "source": "uav0000073",
     "frames": 312,
     "eligible_GT": 33507
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000077_00720_v",
+    "source": "uav0000077",
     "frames": 780,
     "eligible_GT": 16358
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000088_00290_v",
+    "source": "uav0000088",
     "frames": 296,
     "eligible_GT": 14437
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000119_02301_v",
+    "source": "uav0000119",
     "frames": 179,
     "eligible_GT": 4385
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000120_04775_v",
+    "source": "uav0000120",
     "frames": 1000,
     "eligible_GT": 31160
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000161_00000_v",
+    "source": "uav0000161",
     "frames": 308,
     "eligible_GT": 8656
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000188_00000_v",
+    "source": "uav0000188",
     "frames": 260,
     "eligible_GT": 7702
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000201_00000_v",
+    "source": "uav0000201",
     "frames": 677,
     "eligible_GT": 12718
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000249_00001_v",
+    "source": "uav0000249",
     "frames": 360,
     "eligible_GT": 6865
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000249_02688_v",
+    "source": "uav0000249",
     "frames": 244,
     "eligible_GT": 5846
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000297_00000_v",
+    "source": "uav0000297",
     "frames": 146,
     "eligible_GT": 7986
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000297_02761_v",
+    "source": "uav0000297",
     "frames": 373,
     "eligible_GT": 27446
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000306_00230_v",
+    "source": "uav0000306",
     "frames": 420,
     "eligible_GT": 9757
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000355_00001_v",
+    "source": "uav0000355",
     "frames": 468,
     "eligible_GT": 10867
   },
   {
     "scope": "VisDrone test-dev",
     "sequence": "uav0000370_00001_v",
+    "source": "uav0000370",
     "frames": 265,
     "eligible_GT": 2210
   },
   {
+    "scope": "UAVDT development",
+    "sequence": "M0101",
+    "source": "M01",
+    "frames": 407,
+    "eligible_GT": 5414
+  },
+  {
+    "scope": "UAVDT development",
+    "sequence": "M0301",
+    "source": "M03",
+    "frames": 325,
+    "eligible_GT": 1629
+  },
+  {
+    "scope": "UAVDT development",
+    "sequence": "M0702",
+    "source": "M07",
+    "frames": 777,
+    "eligible_GT": 46127
+  },
+  {
+    "scope": "UAVDT development",
+    "sequence": "M0703",
+    "source": "M07",
+    "frames": 683,
+    "eligible_GT": 16506
+  },
+  {
+    "scope": "UAVDT development",
+    "sequence": "M0704",
+    "source": "M07",
+    "frames": 832,
+    "eligible_GT": 31528
+  },
+  {
+    "scope": "UAVDT development",
+    "sequence": "M1002",
+    "source": "M10",
+    "frames": 660,
+    "eligible_GT": 11484
+  },
+  {
+    "scope": "UAVDT development",
+    "sequence": "M1003",
+    "source": "M10",
+    "frames": 1346,
+    "eligible_GT": 13380
+  },
+  {
+    "scope": "UAVDT development",
+    "sequence": "M1005",
+    "source": "M10",
+    "frames": 537,
+    "eligible_GT": 11372
+  },
+  {
+    "scope": "UAVDT development",
+    "sequence": "M1006",
+    "source": "M10",
+    "frames": 708,
+    "eligible_GT": 22991
+  },
+  {
+    "scope": "UAVDT development",
+    "sequence": "M1008",
+    "source": "M10",
+    "frames": 569,
+    "eligible_GT": 3982
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M0201",
+    "source": "M02",
+    "frames": 1076,
+    "eligible_GT": 6517
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M0202",
+    "source": "M02",
+    "frames": 291,
+    "eligible_GT": 3817
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M0204",
+    "source": "M02",
+    "frames": 350,
+    "eligible_GT": 3336
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M0206",
+    "source": "M02",
+    "frames": 562,
+    "eligible_GT": 5283
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M0207",
+    "source": "M02",
+    "frames": 885,
+    "eligible_GT": 1062
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M0210",
+    "source": "M02",
+    "frames": 583,
+    "eligible_GT": 6521
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M0401",
+    "source": "M04",
+    "frames": 613,
+    "eligible_GT": 10396
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M0402",
+    "source": "M04",
+    "frames": 410,
+    "eligible_GT": 10210
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M0501",
+    "source": "M05",
+    "frames": 352,
+    "eligible_GT": 4583
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M0603",
+    "source": "M06",
+    "frames": 2035,
+    "eligible_GT": 44726
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M0604",
+    "source": "M06",
+    "frames": 1079,
+    "eligible_GT": 15458
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M0605",
+    "source": "M06",
+    "frames": 787,
+    "eligible_GT": 11636
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M0901",
+    "source": "M09",
+    "frames": 1906,
+    "eligible_GT": 15032
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M0902",
+    "source": "M09",
+    "frames": 384,
+    "eligible_GT": 2966
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M1102",
+    "source": "M11",
+    "frames": 967,
+    "eligible_GT": 24371
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M1201",
+    "source": "M12",
+    "frames": 1197,
+    "eligible_GT": 27268
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M1202",
+    "source": "M12",
+    "frames": 472,
+    "eligible_GT": 7738
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M1304",
+    "source": "M13",
+    "frames": 1550,
+    "eligible_GT": 24835
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M1305",
+    "source": "M13",
+    "frames": 600,
+    "eligible_GT": 11194
+  },
+  {
+    "scope": "UAVDT extended",
+    "sequence": "M1306",
+    "source": "M13",
+    "frames": 1200,
+    "eligible_GT": 21549
+  },
+  {
     "scope": "UAVDT official test",
     "sequence": "M0203",
+    "source": "M02",
     "frames": 1007,
     "eligible_GT": 5619
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M0205",
+    "source": "M02",
     "frames": 646,
     "eligible_GT": 5458
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M0208",
+    "source": "M02",
     "frames": 265,
     "eligible_GT": 790
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M0209",
+    "source": "M02",
     "frames": 1576,
     "eligible_GT": 18226
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M0403",
+    "source": "M04",
     "frames": 514,
     "eligible_GT": 31403
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M0601",
+    "source": "M06",
     "frames": 372,
     "eligible_GT": 10423
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M0602",
+    "source": "M06",
     "frames": 480,
     "eligible_GT": 18728
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M0606",
+    "source": "M06",
     "frames": 1374,
     "eligible_GT": 17754
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M0701",
+    "source": "M07",
     "frames": 1308,
     "eligible_GT": 94043
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M0801",
+    "source": "M08",
     "frames": 298,
     "eligible_GT": 4147
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M0802",
+    "source": "M08",
     "frames": 1101,
     "eligible_GT": 32074
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M1001",
+    "source": "M10",
     "frames": 1859,
     "eligible_GT": 22633
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M1004",
+    "source": "M10",
     "frames": 269,
     "eligible_GT": 4979
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M1007",
+    "source": "M10",
     "frames": 659,
     "eligible_GT": 4680
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M1009",
+    "source": "M10",
     "frames": 604,
     "eligible_GT": 10466
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M1101",
+    "source": "M11",
     "frames": 864,
     "eligible_GT": 7891
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M1301",
+    "source": "M13",
     "frames": 1182,
     "eligible_GT": 39280
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M1302",
+    "source": "M13",
     "frames": 719,
     "eligible_GT": 20838
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M1303",
+    "source": "M13",
     "frames": 445,
     "eligible_GT": 10879
   },
   {
     "scope": "UAVDT official test",
     "sequence": "M1401",
+    "source": "M14",
     "frames": 1050,
     "eligible_GT": 15573
   }

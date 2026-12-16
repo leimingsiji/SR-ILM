@@ -8,7 +8,7 @@ python -m pip install -r requirements.txt
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 NUMEXPR_NUM_THREADS=4 YOLO_AUTOINSTALL=false
 ```
 
-**Inputs** · Follow [weights and setup](weights/README.md) once for the detector checkpoints and optional ReID. Place [UAVDT](https://sites.google.com/view/grli-uavdt/) under `datasets/UAVDT/{UAV-benchmark-M,UAV-benchmark-MOTD_v1.0/GT}` and [VisDrone](https://github.com/VisDrone/VisDrone-Dataset) under `datasets/VisDrone2019-MOT-test-dev/{sequences,annotations}`. Use the native annotations including ignore regions.
+**Inputs** · Follow [weights and setup](weights/README.md) once for the detector checkpoints and optional ReID. Place [UAVDT](https://sites.google.com/view/grli-uavdt/) under `datasets/UAVDT/{UAV-benchmark-M,UAV-benchmark-MOTD_v1.0/GT}` and [VisDrone](https://github.com/VisDrone/VisDrone-Dataset) under `datasets/VisDrone2019-MOT-test-dev/{sequences,annotations}`. Use the native annotations including ignore regions. The [sequence list](configs/sequence_membership.json) covers all six study groups. The evaluation commands select only the two main benchmarks.
 
 **Accuracy** · The two commands evaluate SR-ILM and Core on all 20 UAVDT and 17 VisDrone videos. Both datasets use the same inference pipeline with batches of four images. With the optional Bash array from the setup guide they also report +ReID. Use fresh output folders. Compare each `metrics.csv` with [Tables 2 and 3](results/main_benchmarks.csv). The paper reports +ReID separately in Table 4. Cross-platform differences around ±0.01–0.05 points are possible. Discrete assignments can change more.
 

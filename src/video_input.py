@@ -176,8 +176,11 @@ def frames(detector, paths):
     batch_size = 4
     for start in range(0, len(paths), batch_size):
         chunk = paths[start:start + batch_size]
+        # Use the actual chunk length, including a short final batch.
+        # Keep detector.options unchanged for single-frame timing.
+        options = {**detector.options, "batch": len(chunk)}
         batch = detector.model.predict(
-            source=list(map(str, chunk)), predictor=detector.predictor, **detector.options
+            source=list(map(str, chunk)), predictor=detector.predictor, **options
         )
         aux = detector.model.predictor.aux_result
         if len(batch) != len(chunk) or (aux is not None and len(aux) != len(chunk)):
