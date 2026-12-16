@@ -125,7 +125,9 @@ def parameters():
 def tables():
     videos = json.loads(text("configs/sequence_membership.json"))
     rows = list(csv.DictReader(text("results/main_benchmarks.csv").splitlines()))
-    check(len(videos) == 37 and len(rows) == 22, "Unexpected benchmark size")
+    # The public list also covers development and supplementary groups.
+    # Only the two benchmark scopes contribute to Tables 2 and 3.
+    check(len(rows) == 22, "Unexpected benchmark table size")
     for name, (table, count, frames, gt) in SPLITS.items():
         v = [r for r in videos if r["scope"] == name]
         check(len(v) == len({r["sequence"] for r in v}) == count and
