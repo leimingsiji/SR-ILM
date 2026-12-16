@@ -1,11 +1,5 @@
 """Image sequences, fixed detector and common command-line options."""
 import argparse
-import io
-import os
-import subprocess
-import sys
-from contextlib import redirect_stdout
-from types import SimpleNamespace
 import numpy as np
 import json
 import re
@@ -149,7 +143,6 @@ class Detector:
 
     # Return pixel-space xyxy, confidence and class, including an empty (0, 6) array.
     def mapped(self, result):
-        import numpy as np
         rows = result.boxes.data.detach().cpu().numpy()
         return np.asarray([[*r[:5], self.mapping[int(r[5])]]
                            for r in rows if int(r[5]) in self.mapping],
@@ -178,102 +171,17 @@ def mot_text(rows):
     return "".join(lines)
 
 
-def _uavdt_worker():
-    """Run M0701 detection in the separate batch-16 CUDA environment."""
-    # Reserve stdout for length-prefixed arrays and send diagnostics to stderr.
-    stream = sys.stdout.buffer
-    def send(arr):
-        msg = io.BytesIO()
-        np.save(msg,arr,allow_pickle=False)
-        stream.write(len(msg.getvalue()).to_bytes(8,"little") + msg.getvalue())
-    with redirect_stdout(sys.stderr):
-        from ultralytics.engine import predictor
-        from unittest.mock import patch
-        import torch
-        import cv2
-        import ultralytics
-        spec = json.load(sys.stdin)
-        paths = spec.pop('paths')
-        spec['output'] = Path(spec['output'])
-        print('M0701 detector',torch.__version__,ultralytics.__version__,cv2.__version__,'batch 16',
-              len(paths),'frames',flush=True)
-        if not torch.__version__.startswith('1.13.1') or ultralytics.__version__!='8.4.71':
-            raise RuntimeError('Use the M0701 detector environment')
-        torch.set_num_threads(4)
-        cv2.setNumThreads(1)
-        # Bind CUDA before Ultralytics can replace a UUID mask with logical index 0.
-        dev = torch.device(spec["device"])
-        if dev.type=="cuda":
-            torch.cuda.set_device(dev)
-            torch.cuda.init()
-            context_tensor = torch.empty(1, device=dev)
-            torch.cuda.synchronize(dev)
-            mask=os.environ.get("CUDA_VISIBLE_DEVICES","")
-            if mask.startswith("GPU-") and "," not in mask:
-                visible=subprocess.check_output(["nvidia-smi","--query-compute-apps=pid,gpu_uuid","--format=csv,noheader"],text=True)
-                if not any(line.split(",")[0].strip()==str(os.getpid()) and line.split(",")[1].strip()==mask for line in visible.splitlines()):
-                    raise RuntimeError("Unexpected physical device binding")
-                print("Physical GPU mask confirmed",flush=True)
-        detector = Detector(SimpleNamespace(**spec))
-        # The legacy Torch NVML device counter does not parse UUID masks.
-        # Keep the already initialized device throughout model setup.
-        with patch.object(predictor, 'select_device', return_value=dev):
-            for start in range(0,len(paths),16):
-                chunk = paths[start:start+16]
-                batch = detector.model.predict(source=chunk,predictor=detector.predictor,**detector.options)
-                if len(batch)!=len(chunk):
-                    raise RuntimeError('Incomplete image batch')
-                aux = detector.model.predictor.aux_result
-                for i,row in enumerate(batch):
-                    send(detector.mapped(row))
-                    if aux is not None:
-                        send(detector.mapped(aux[i]))
-                stream.flush()
-
-
-def frames(args, detector, paths, sequence):
-    """Yield one decoded BGR image plus fresh primary/auxiliary arrays at a time."""
-    # Only M0701 accuracy uses the separate batch-16 detector environment.
-    if args.dataset=='UAVDT' and sequence=='M0701':
-        python = os.environ.get('SRILM_DENSE_PYTHON')
-        if not python or not Path(python).is_file():
-            raise RuntimeError('Set SRILM_DENSE_PYTHON to the second environment interpreter for M0701')
-        spec = dict(paths=list(map(str,paths)),dataset=args.dataset,weights=str(args.weights),
-                    device=args.device,method=args.method,output=str(args.output))
-        env = dict(os.environ)
-        env.pop('PYTHONPATH',None)
-        with subprocess.Popen([python,'-B',str(Path(__file__).resolve())],env=env,
-                              stdin=subprocess.PIPE,stdout=subprocess.PIPE) as proc:
-            def receive():
-                size=int.from_bytes(proc.stdout.read(8),"little")
-                if size<1 or size>100000:
-                    raise ValueError("Unexpected detection record size")
-                return np.load(io.BytesIO(proc.stdout.read(size)),allow_pickle=False)
-            proc.stdin.write(json.dumps(spec).encode('utf-8'))
-            proc.stdin.close()
-            try:
-                # Read the primary and optional auxiliary arrays in the worker's write order.
-                for path in paths:
-                    boxes = receive()
-                    aux = receive() if args.method=='SR-ILM + ReID' else None
-                    yield path,decode(path),boxes,aux
-                if proc.stdout.read(1) or proc.wait()!=0:
-                    raise RuntimeError('Unexpected M0701 detector termination')
-            finally:
-                if proc.poll() is None:
-                    proc.terminate()
-        return
-    # Batch detection for throughput while yielding frames to the tracker in order.
+def frames(detector, paths):
+    """Detect four images at a time and pass frames to the tracker in order."""
     batch_size = 4
-    for start in range(0,len(paths),batch_size):
-        chunk = paths[start:start+batch_size]
-        batch = detector.model.predict(source=list(map(str,chunk)),predictor=detector.predictor,**detector.options)
+    for start in range(0, len(paths), batch_size):
+        chunk = paths[start:start + batch_size]
+        batch = detector.model.predict(
+            source=list(map(str, chunk)), predictor=detector.predictor, **detector.options
+        )
         aux = detector.model.predictor.aux_result
-        if len(batch)!=len(chunk):
-            raise RuntimeError('Incomplete detector pass')
-        for i,prediction in enumerate(batch):
-            yield chunk[i],prediction.orig_img,detector.mapped(prediction),None if aux is None else detector.mapped(aux[i])
-
-
-if __name__=='__main__':
-    _uavdt_worker()
+        if len(batch) != len(chunk) or (aux is not None and len(aux) != len(chunk)):
+            raise RuntimeError("Incomplete detector pass")
+        for i, prediction in enumerate(batch):
+            extra = None if aux is None else detector.mapped(aux[i])
+            yield chunk[i], prediction.orig_img, detector.mapped(prediction), extra

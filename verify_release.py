@@ -161,7 +161,7 @@ def main():
             raise ValueError(f"Missing {name}")
         else:
             print(f"SKIP  {name} not present")
-    print("VERIFIED  Files and settings only. Use src/run_eval.py for model inference.")
+    print("OK  Files and settings only. Use src/run_eval.py for model inference.")
 
 
 if __name__ == "__main__":
